@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reaction Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Reaction Timer</h1>
+
+    <p id="stateLabel" class="state-label" aria-live="polite">State: Idle</p>
+    <p id="message" class="message">Press Start, then wait for GO!</p>
+
+    <div id="clickArea" class="click-area idle" role="button" tabindex="0" aria-label="Reaction area">
+      <span id="clickAreaText">Click Start to begin</span>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" type="button">Start</button>
+      <button id="resetScoresBtn" type="button">Reset scores</button>
+    </div>
+
+    <section class="scores" aria-live="polite">
+      <h2>Top 5 Best Times</h2>
+      <ol id="scoresList"></ol>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

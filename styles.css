@@ -1,0 +1,135 @@
+:root {
+  --bg: #f2f5f9;
+  --panel: #ffffff;
+  --text: #111827;
+  --muted: #4b5563;
+  --idle: #dbe7f5;
+  --waiting: #ffe4b5;
+  --ready: #c7f9cc;
+  --result: #e9d5ff;
+  --border: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #ffffff 0%, var(--bg) 70%);
+  display: grid;
+  place-items: center;
+}
+
+.app {
+  width: min(760px, 92vw);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+}
+
+.state-label,
+.message {
+  margin: 0.4rem 0;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.state-label {
+  font-weight: 700;
+}
+
+.message {
+  color: var(--muted);
+}
+
+.click-area {
+  margin-top: 1rem;
+  min-height: 290px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  padding: 1rem;
+}
+
+.click-area span {
+  font-size: clamp(1.6rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.click-area.idle {
+  background: var(--idle);
+}
+
+.click-area.waiting {
+  background: var(--waiting);
+}
+
+.click-area.ready {
+  background: var(--ready);
+}
+
+.click-area.result {
+  background: var(--result);
+}
+
+.controls {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+button {
+  font-size: 1rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  background: #fff;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.scores {
+  margin-top: 1rem;
+}
+
+h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+#scoresList {
+  margin: 0;
+  padding-left: 1.4rem;
+  font-size: 1rem;
+}
+
+#scoresList li {
+  margin: 0.2rem 0;
+}
+
+@media (max-width: 520px) {
+  .click-area {
+    min-height: 240px;
+  }
+}
